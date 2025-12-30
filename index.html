@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sığınak Stra v2</title>
+</head>
+<body>
+    <div>
+        <p id="p">Para: 80</p>
+        <p id="g">Güç: 3</p>
+        <p id="a">Açlık: 90%</p>
+        <p id="m">Moral: 70</p>
+        <p id="n">Nam: 1</p>
+    </div>
+    <select name="" id="is">
+        <option value="i1">Çalış (+20para/s)</option>
+        <option value="i2">Bilgi Öğren (saniyede kazanılan para +1/s)</option>
+    </select>
+    <div>
+<select name="" id="a1">
+    <option value="y1">Kraker (+5% açlık, -20 para, -3 moral)</option>
+    <option value="y2">Cips (+8% açlık, -50 para, +2 moral)</option>
+    <option value="y3">Pide (+10% açlık, -90 para, +5 moral)</option>
+    <option value="y4">Bol Yiyecek (+80% açlık, -240 para, -2 moral)</option>
+</select>
+<button onclick="B1()">Al</button>
+<select name="" id="a2">
+    <option value="s1">Sapan Al (-40 para, +10 güç)</option>
+    <option value="s2">Sopa Al (+1 güç, -5% Açlık)</option>
+    <option value="s3">Gözetleme Dronu Al (+25 güç,+2 Nam, -4000para)</option>
+</select>
+<button onclick="B2()">Al</button>
+<select name="" id="a3">
+    <option value="k1">Hava At (min 40 güç, +1 nam)</option>
+    <option value="k2">Paran İle Ünlü Ol (+10 nam, -2000 para)</option>
+</select>
+<button onclick="B3()">Yap</button>
+<select name="" id="a4">
+    <option value="o1">Saklambaç Oyna (+2 moral, -2% açlık)</option>
+    <option value="o2">20 Kişi İle Oyun Oyna (+1 nam, +10 moral, -1000 para)</option>
+</select>
+<button onclick="B4()">Oyna</button>
+    </div>
+    <script>
+        var p = 80;
+        var g = 3;
+        var a = 90;
+        var m = 70;
+        var n = 1;
+        var sp = 20;
+        setInterval(function(){
+            a -= 2;
+            document.getElementById("a").innerHTML = "Açlık: " + a + "%";
+if(document.getElementById("is").value == "i1"){
+p += sp;
+document.getElementById("p").innerHTML = "Para: " + p;
+}
+else if(document.getElementById("is").value == "i2"){
+sp += 1;
+}
+        }, 1000);
+        function B1(){
+            if (document.getElementById("a1").value == "y1"){
+                a += 5;
+                p -= 20;
+                m -= 3;
+            document.getElementById("a").innerHTML = "Açlık: " + a + "%";
+            document.getElementById("p").innerHTML = "Para: " + p;
+            document.getElementById("m").innerHTML = "Moral: " + m;
+            }
+                        if (document.getElementById("a1").value == "y2"){
+                a += 8;
+                p -= 50;
+                m += 2;
+            document.getElementById("a").innerHTML = "Açlık: " + a + "%";
+            document.getElementById("p").innerHTML = "Para: " + p;
+            document.getElementById("m").innerHTML = "Moral: " + m;
+            }
+                        if (document.getElementById("a1").value == "y3"){
+                a += 10;
+                p -= 90;
+                m += 5;
+            document.getElementById("a").innerHTML = "Açlık: " + a + "%";
+            document.getElementById("p").innerHTML = "Para: " + p;
+            document.getElementById("m").innerHTML = "Moral: " + m;
+            }
+            if (document.getElementById("a1").value == "y4"){
+                a += 80;
+                p -= 240;
+                m += 2;
+            document.getElementById("a").innerHTML = "Açlık: " + a + "%";
+            document.getElementById("p").innerHTML = "Para: " + p;
+            document.getElementById("m").innerHTML = "Moral: " + m;
+            }
+        }
+function B2(){
+            if (document.getElementById("a2").value == "s1"){
+                p -= 40;
+                g += 10;
+            document.getElementById("p").innerHTML = "Para: " + p;
+            document.getElementById("g").innerHTML = "Güç: " + g;
+            }
+                        if (document.getElementById("a2").value == "s2"){
+                a -= 5;
+                g += 1;
+            document.getElementById("a").innerHTML = "Açlık: " + a + "%";
+            document.getElementById("g").innerHTML = "Güç: " + g;
+            }
+                        if (document.getElementById("a2").value == "s3"){
+                p -= 4000;
+                g += 25;
+                n += 2;
+            document.getElementById("p").innerHTML = "Para: " + p;
+            document.getElementById("g").innerHTML = "Güç: " + g;
+            document.getElementById("n").innerHTML = "Nam: " + n;
+            }
+        }
+function B3(){
+            if (document.getElementById("a3").value == "k1" && g >= 40){
+                n += 1;
+            document.getElementById("n").innerHTML = "Nam: " + n;
+            }
+                        if (document.getElementById("a3").value == "k2"){
+                p -= 2000;
+                n += 2;
+            document.getElementById("n").innerHTML = "Nam: " + n;
+            document.getElementById("p").innerHTML = "Para: " + p;
+            }
+        }
+function B4(){
+            if (document.getElementById("a4").value == "o1" && g >= 40){
+                a -= 2;
+                m += 2;
+            document.getElementById("a").innerHTML = "Açlık: " + a + "%";
+            document.getElementById("m").innerHTML = "Moral: " + m;
+            }
+                        if (document.getElementById("a4").value == "o2"){
+                p -= 1000;
+                n += 1;
+                m += 2;
+            document.getElementById("n").innerHTML = "Nam: " + n;
+            document.getElementById("p").innerHTML = "Para: " + p;
+            document.getElementById("m").innerHTML = "Moral: " + m;
+            }
+        }
+setInterval(function(){
+if (p <= 0){
+    alert("Kaybettin");
+}
+if (m <= 0){
+    alert("Kaybettin");
+}
+if (g <= 0){
+    alert("Kaybettin");
+}
+if (a <= 0){
+    alert("Kaybettin");
+}
+if (g >= 30 && n >= 120){
+    alert("Kazandın !");
+}
+}, 1);
+    </script>
+</body>
+</html>
